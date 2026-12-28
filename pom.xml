@@ -27,7 +27,7 @@
             <artifactId>exec-maven-plugin</artifactId>
             <version>3.5.0</version>
             <configuration>
-                <mainClass>ch.angelov.sential.Sential</mainClass>
+                <mainClass>ch.angelov.sentinel.Sentinel</mainClass>
             </configuration>
         </plugin>
     </plugins>

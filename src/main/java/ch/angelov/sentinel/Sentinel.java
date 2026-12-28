@@ -1,4 +1,4 @@
-package ch.angelov.sential;
+package ch.angelov.sentinel;
 import java.net.Socket;
 import java.net.InetSocketAddress;
 import java.util.ArrayList;
@@ -14,8 +14,7 @@ import java.io.FileWriter;
 import java.io.BufferedWriter;
 
 
-public class Sential {
-    
+public class Sentinel {
     private static final String HOME = System.getProperty("user.home"); 
     private static final Path PORT_LIST = Path.of(HOME, ".sentinel", "ports_list.txt");
     // Improvements after it works: Make a boolean method that checks the existence and if false call a void tha only creates 
@@ -35,11 +34,15 @@ public class Sential {
             }
         } catch (IOException e) {
             e.printStackTrace();
+      
         }
     } 
 
         
     public static void main(String[] args) { 
+        
+        AddressPort test = new AddressPort("localhost", 631);
+        IO.println(test);
         
         int range = 65536;
         ArrayList<Integer> open_ports = new ArrayList<>();
