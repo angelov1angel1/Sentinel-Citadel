@@ -9,7 +9,7 @@
   <packaging>jar</packaging> 
 
   <properties> 
-    <java.version>25</java.version>
+    <maven.compiler.release>25</maven.compiler.release>
   </properties>
 
   <dependencies>
@@ -20,4 +20,16 @@
         <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.5.0</version>
+            <configuration>
+                <mainClass>ch.angelov.sential.Sential</mainClass>
+            </configuration>
+        </plugin>
+    </plugins>
+</build>
 </project>

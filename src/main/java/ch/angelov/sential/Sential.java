@@ -1,21 +1,31 @@
+package ch.angelov.sential;
 import java.net.Socket;
 import java.net.InetSocketAddress;
+import java.util.ArrayList;
+import java.net.NetworkInterface;
+import java.net.InetAddress;
+import java.net.Inet4Address;
+import java.util.Collections;
 
 public class Sential {
-    
-    int port = 80; 
-    public void main() {
-        
-        for (int i = 1; i <= 1000; i++) {
-            port = i;
-            try {
-                Socket socket = new Socket();
-                socket.connect(new InetSocketAddress("localhost", port), 200);
-                IO.print("It's open");
-            } catch(Exception e) {
-                IO.print("It's not open");
+    public static void main(String[] args) { 
+        int range = 65536;
+        String[] ip = {"localhost", "0.0.0.0"};
+        for (String p : ip) {
+            ArrayList<Integer> open_ports = new ArrayList<>();
+            for (int i = 1; i <= range; i++) {
+                int port = i;  
+                try {
+                    Socket socket = new Socket();
+                    socket.connect(new InetSocketAddress(p, port), 200);
+                    if (port != socket.getLocalPort()) {
+                        open_ports.add(port);
+                    } 
+                } catch(Exception e) {
+                
+                }
             }
+            IO.println(open_ports);
         }
-        
     }
 }
