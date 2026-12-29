@@ -32,4 +32,23 @@ jobs:
         run: mvn compile
       - name: Unit Tests
         run: mvn test
-    
+  gitleaks: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with: 
+          fetch-depth: 0
+      - name: Set up Gitleaks
+        run: |
+          sudo apt-get update
+          sudp apt-get install gitleaks 
+      - name: Gitleaks scan 
+        run: | 
+          gitleaks dir Sentinel-Citadel --redact 
+  security-check: 
+  needs: build-test  
+  runs-on: ubuntu-latest 
+  steps: 
+    - name: Checkout 
+      uses: actions/checkout@v7
