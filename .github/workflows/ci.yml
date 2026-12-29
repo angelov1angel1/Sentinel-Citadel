@@ -30,7 +30,7 @@ jobs:
           sudo apt-get install gitleaks 
       - name: Gitleaks scan 
         run: | 
-          gitleaks dir Sentinel-Citadel --redact 
+          gitleaks detect --redact 
   build-test: 
     needs: formatting-check
     runs-on: ubuntu-latest
