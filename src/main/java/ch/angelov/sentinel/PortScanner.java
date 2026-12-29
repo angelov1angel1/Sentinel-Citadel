@@ -26,8 +26,7 @@ public class PortScanner {
         for (String ip : ip_list) {
             for (int i = 1; i <= range; i++) {
                 int port = i;
-                // Only checks if the port is open, no data is sent
-                // nosemgrep: java.lang.security.audit.crypto.unencrypted-socket.unencrypted-socket
+
                 try (Socket socket = new Socket()) { // Gets a random socket to knock on others
                     socket.connect(new InetSocketAddress(ip, port), 200);
                     if (port != socket.getLocalPort()) { // making sure its not the socket taken by
