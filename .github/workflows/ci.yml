@@ -46,9 +46,9 @@ jobs:
       - name: Gitleaks scan 
         run: | 
           gitleaks dir Sentinel-Citadel --redact 
-  security-check: 
-  needs: build-test  
-  runs-on: ubuntu-latest 
-  steps: 
-    - name: Checkout 
-      uses: actions/checkout@v7
+  security-check:
+    needs: build-test 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Checkout 
+        uses: actions/checkout@v7
