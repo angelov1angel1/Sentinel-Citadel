@@ -12,7 +12,7 @@ import java.nio.file.Files;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.BufferedWriter;
-
+import java.util.List;
 
 public class Sentinel {
     private static final String HOME = System.getProperty("user.home"); 
@@ -38,14 +38,13 @@ public class Sentinel {
         }
     } 
 
-        
+
     public static void main(String[] args) { 
         
-        AddressPort test = new AddressPort("localhost", 631);
-        IO.println(test);
-        
         int range = 65536;
-        ArrayList<Integer> open_ports = new ArrayList<>();
+        //ArrayList<Integer> open_ports = new ArrayList<>();
+        ArrayList<AddressPort> open_ports = new ArrayList<>();
+        ArrayList<AddressPort> file_ports = new ArrayList<>();
         ArrayList<String> ip_list = new ArrayList<>();
         ip_list.add("localhost");
         String address;
@@ -66,36 +65,58 @@ public class Sentinel {
         for (String ip : ip_list) {
             for (int i = 1; i <= range; i++) {
                 int port = i;  
-                try {
-                    Socket socket = new Socket(); // Gets a random socket to knock on others
+                try (Socket socket = new Socket()) { // Gets a random socket to knock on others
                     socket.connect(new InetSocketAddress(ip, port), 200);
                     if (port != socket.getLocalPort()) { // making sure its not the socket taken by this tool
-                        open_ports.add(port);
+                        
+                        if (ip.equals("localhost")) {
+                            open_ports.add(new AddressPort("localhost", port));
+                        } else {
+                            open_ports.add(new AddressPort("network", port));
+                        }
+                        
+                        
                     } 
                 } catch(Exception e) {
                     
                 }
             }
-            IO.println(open_ports);
-            try {
+        }
+
+        try {
+            List<String> from_file = Files.readAllLines(PORT_LIST);
+            for (int i = 0; i < from_file.size(); i++) {
+                String p = from_file.get(i);
+                file_ports.add(new AddressPort(p));
+            }
+        } catch(IOException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        IO.println(open_ports);
+        IO.println(file_ports);       
+        
+        try {
+            if (file_ports.isEmpty()) {
                 FileWriter fw = new FileWriter(PORT_LIST.toFile(), true);
                 BufferedWriter bw = new BufferedWriter(fw);
-                
-                for (int i = 0; i < open_ports.size(); i++) {
-                    int p = open_ports.get(i);
-                    if (ip.equals("localhost")) {
-                        bw.write("localhost:" + p);
-                        bw.newLine();
-                    } else {
-                        bw.write("network:" + p);
-                        bw.newLine();
-                    }
+                for (AddressPort p : open_ports) {
+                    bw.write(p.toString());
+                    bw.newLine();
                 }
                 bw.close();
-            } catch (IOException e) {
-                e.printStackTrace();
+            } else {
+                for (AddressPort p : open_ports) {
+                    if (!file_ports.contains(p)) {
+                        IO.println("New Port: " + p);
+                    }
+                }
             }
-            open_ports.clear();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
         }
+            
     }
 }

@@ -10,12 +10,18 @@ public class AddressPort {
         this.port = port;
     }
 
-    public int getPort() {
-        return port; 
+    AddressPort(String text) {
+        String[] s = text.split(":");
+        this.address = s[0];
+        this.port = Integer.parseInt(s[1]);
     }
 
     public String getAddress() {
         return address;
+    }
+
+    public int getPort() {
+        return port;
     }
 
     public String toString() {
