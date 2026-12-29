@@ -1,31 +1,30 @@
 package ch.angelov.sentinel;
-import java.util.ArrayList;
-import java.util.List;
-import java.io.IOException;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
-import java.io.BufferedWriter;
-import java.nio.file.Path;
+import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Baseline {
-    private static final String HOME = System.getProperty("user.home"); 
+    private static final String HOME = System.getProperty("user.home");
     private static final Path PORT_LIST = Path.of(HOME, ".sentinel", "ports_list.txt");
 
-    public static void createFile() { 
-        try 
-        {
+    public static void createFile() {
+        try {
             File newDirectory = new File(HOME, ".sentinel");
             if (newDirectory.exists()) {
             } else {
                 newDirectory.mkdir();
             }
             Files.createFile(PORT_LIST);
-            
+
         } catch (IOException e) {
             e.printStackTrace();
         }
-    } 
+    }
 
     public static boolean checkFile() {
         return Files.exists(PORT_LIST);
@@ -39,7 +38,7 @@ public class Baseline {
                 String p = from_file.get(i);
                 file_ports.add(new AddressPort(p));
             }
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
             return null;
         }
