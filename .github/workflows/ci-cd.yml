@@ -109,7 +109,9 @@ jobs:
     needs: smoke-test
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment: release 
+    environment: release
+    permission: 
+      contents: write  
     steps: 
       - name: Download Artifact 
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
