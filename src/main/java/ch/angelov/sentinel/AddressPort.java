@@ -34,9 +34,8 @@ public class AddressPort {
         }
         return false;
     }
-    // no use 
+    // no use
     public int hashCode() {
         return Objects.hash(address, port);
     }
 }
-    

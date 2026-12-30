@@ -1,0 +1,81 @@
+name: Continues Integretion Pipeline
+run-name: ${{ github.actor }} started the CI-Pipeline
+on: 
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  formatting-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Installing the tool to be sure its on the vm 
+      - name: Formatting check[Update] Upgrade checkout action to v7 and enhance CI pipeline with build and test steps
+        run: |
+          pipx install clang-format==18.1.3
+          shopt -s globstar
+          clang-format --dry-run --Werror --style="{BasedOnStyle: Google, IndentWidth: 4}" src/**/*.java
+  gitleaks: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: 
+          fetch-depth: 0
+      - name: Set up Gitleaks
+        run: |
+          sudo apt-get update
+          sudo apt-get install gitleaks 
+      - name: Gitleaks scan 
+        run: | 
+          gitleaks detect --redact 
+  build-test: 
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout 
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build 
+        run: mvn compile
+      - name: Unit Tests
+        run: mvn test
+  security-check:
+    needs: build-test 
+    runs-on: ubuntu-latest 
+    steps: 
+      - name: Checkout 
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install Semgrep
+        run: python3 -m pip install semgrep==1.190.0
+      - name: Run Semrep 
+        run: | 
+          semgrep scan --error
+  package: 
+    needs: 
+      - build-test
+      - security-check
+      - gitleaks 
+      - formatting-check
+    runs-on: ubuntu-latest
+    steps:
+        - name: Checkout 
+          uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        - name: Set up Java
+          uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  
+          with:
+            distribution: temurin
+            java-version: '25'
+        - name: Package App
+          run: mvn package 
+        - name: Upload Artifact 
+          uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+          with: 
+            name: sentinel-packages
+            path: target/*.jar
+            if-no-files-found: error

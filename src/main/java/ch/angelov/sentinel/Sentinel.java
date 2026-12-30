@@ -2,9 +2,7 @@ package ch.angelov.sentinel;
 import java.util.ArrayList;
 
 public class Sentinel {
-
-    public static void main(String[] args) { 
-        
+    public static void main(String[] args) {
         ArrayList<String> ip_list = new ArrayList<>();
         String address = PortScanner.getIp();
         if (address == null) {
@@ -24,8 +22,8 @@ public class Sentinel {
         }
 
         IO.println(open_ports);
-        IO.println(file_ports);       
-        
+        IO.println(file_ports);
+
         if (file_ports.isEmpty()) {
             Baseline.save(open_ports);
         } else {

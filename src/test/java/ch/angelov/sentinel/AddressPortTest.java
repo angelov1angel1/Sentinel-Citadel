@@ -1,10 +1,10 @@
-package ch.angelov.sentinel; 
-import org.junit.jupiter.api.Test;
+package ch.angelov.sentinel;
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.ArrayList; 
+
+import java.util.ArrayList;
+import org.junit.jupiter.api.Test;
 
 public class AddressPortTest {
-
     @Test
     public void ReadFile() {
         AddressPort st = new AddressPort("localhost:2567");
@@ -19,7 +19,7 @@ public class AddressPortTest {
         AddressPort test = new AddressPort("localhost", 243);
         AddressPort test1 = new AddressPort("localhost", 243);
         ArrayList<AddressPort> file_ports = new ArrayList<>();
-        file_ports.add(test1); 
+        file_ports.add(test1);
         assertEquals(true, file_ports.contains(test));
     }
 
@@ -28,7 +28,7 @@ public class AddressPortTest {
         AddressPort test = new AddressPort("localhost", 243);
         AddressPort test1 = new AddressPort("localhost", 242);
         ArrayList<AddressPort> file_ports = new ArrayList<>();
-        file_ports.add(test1); 
+        file_ports.add(test1);
         assertEquals(false, file_ports.contains(test));
     }
 
@@ -37,9 +37,7 @@ public class AddressPortTest {
         AddressPort test = new AddressPort("localhost", 243);
         AddressPort test1 = new AddressPort("network", 243);
         ArrayList<AddressPort> file_ports = new ArrayList<>();
-        file_ports.add(test1); 
+        file_ports.add(test1);
         assertEquals(false, file_ports.contains(test));
     }
-    
-
 }
