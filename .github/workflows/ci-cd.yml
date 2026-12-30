@@ -110,7 +110,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: release
-    permission: 
+    permissions: 
       contents: write  
     steps: 
       - name: Download Artifact 
