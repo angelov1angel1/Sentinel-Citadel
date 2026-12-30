@@ -56,7 +56,5 @@ jobs:
       - name: Run Semrep 
         run: | 
           semgrep scan --error
-          if $? != 0; then
-            $? >> "$GITHUB_OUTPUT"
-          fi 
+ 
 
