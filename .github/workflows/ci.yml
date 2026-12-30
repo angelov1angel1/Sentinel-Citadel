@@ -15,11 +15,7 @@ jobs:
       - name: Formatting check[Update] Upgrade checkout action to v7 and enhance CI pipeline with build and test steps
         run: |
           pipx install clang-format==18.1.3
-          shopt -s globstar     - name: Set up Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  
-        with:
-          distribution: temurin
-          java-version: '25'
+          shopt -s globstar
           clang-format --dry-run --Werror --style="{BasedOnStyle: Google, IndentWidth: 4}" src/**/*.java
   gitleaks: 
     runs-on: ubuntu-latest
