@@ -121,8 +121,9 @@ jobs:
       - name: Create Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
         run: |
-          gh release create "${{ github.ref_name }}" \
+          gh release create "$TAG" \
             sentinel-*.jar checksum.txt \
-            --repo ${{ github.repository }} \
+            --repo "$GITHUB_REPOSITORY" \
             --generate-notes
