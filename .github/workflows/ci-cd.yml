@@ -1,5 +1,5 @@
 name: Continues Integretion Pipeline
-run-name: ${{ github.actor }} started the CI-Pipeline
+run-name: ${{ github.actor }} started the ${{ github.ref == 'refs/heads/main' && 'CI and CD' || 'CI' }} Pipeline
 on: 
   push:
   pull_request:
@@ -105,4 +105,24 @@ jobs:
         run: |
           test -s ~/.sentinel/ports_list.txt
           cat ~/.sentinel/ports_list.txt
-
+  relese:
+    needs: smoke-test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: release 
+    steps: 
+      - name: Download Artifact 
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with: 
+          name: sentinel-package
+      - name: Crete Checksum
+        run: | 
+          sha256sum sentinel-*.jar > checksum.txt
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            sentinel-*.jar checksum.txt \
+            --repo ${{ github.repository }} \
+            --generate-notes
