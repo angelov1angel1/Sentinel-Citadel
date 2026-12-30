@@ -55,7 +55,4 @@ jobs:
         run: python3 -m pip install semgrep==1.190.0
       - name: Run Semrep 
         run: | 
-          semgrep scan 
-          if [ $? -ne 0 ];then
-            echo $? >> "$GITHUB_OUTPUT"
-          fi 
+          semgrep scan --error
