@@ -1,0 +1,13 @@
+jpackage --input target/ \
+    --name sentinel \
+    --main-jar sentinel-*.jar \
+    --main-class ch/angelov/sentinel/Sentinel \
+    --type deb \
+    --install-dir /usr 
+
+- ubuntu env set up done 
+- correct the jpackage command 
+    - add --app-version
+    - remove target 
+    - create a new folder for the jars (pom configuraion)
+    .
